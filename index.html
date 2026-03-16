@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Kartu Nyepi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:serif;
+}
+
+/* COVER */
+
+#cover{
+position:fixed;
+width:100%;
+height:100%;
+background-image:url("pura.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:flex-end;
+transition:1s;
+}
+
+/* teks pengirim */
+
+.pengirim{
+position:absolute;
+bottom:170px;
+width:100%;
+text-align:center;
+font-size:30px;
+font-family:'Playfair Display', serif;
+color:#FFD700;
+text-shadow:0 3px 12px rgba(0,0,0,0.8);
+line-height:1.4;
+}
+
+/* tombol buka */
+
+#buka{
+position:absolute;
+bottom:80px;
+padding:16px 35px;
+font-size:22px;
+background:gold;
+border:none;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* HALAMAN UCAPAN */
+
+#content{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:white;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+#content img{
+max-width:90%;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* tombol share */
+
+.share{
+margin-top:25px;
+padding:14px 30px;
+font-size:18px;
+background:#25D366;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+
+<div id="cover">
+
+<div class="pengirim">
+Emma & Bram<br>
+Mengirimkan Anda Ucapan
+</div>
+
+<button id="buka" onclick="bukaKartu()">Buka Ucapan</button>
+
+</div>
+
+<!-- ISI KARTU -->
+
+<div id="content">
+
+<img src="wanita.jpg">
+
+<button class="share" onclick="shareWA()">Share WhatsApp</button>
+
+</div>
+
+<!-- SUARA GONG (sekali saat buka) -->
+
+<audio id="gong">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_0fefcc4b68.mp3?filename=gong-hit-1-17759.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIK GAMELAN (loop dari folder Anda) -->
+
+<audio id="musik" loop>
+<source src="gamelan.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function bukaKartu(){
+
+/* 1️⃣ bunyi gong */
+
+var gong = document.getElementById("gong");
+gong.currentTime = 0;
+gong.play();
+
+/* 2️⃣ cover fade keluar */
+
+document.getElementById("cover").style.opacity="0";
+
+/* 3️⃣ kartu muncul */
+
+setTimeout(function(){
+
+document.getElementById("cover").style.display="none";
+document.getElementById("content").style.display="flex";
+
+},800);
+
+/* 4️⃣ musik gamelan mulai */
+
+setTimeout(function(){
+
+document.getElementById("musik").play();
+
+},1200);
+
+}
+
+function shareWA(){
+
+var pesan="Rahajeng Nyepi 🙏\n\nDiah Muliyawati Mengirimkan Anda Ucapan";
+
+var link="https://wa.me/?text="+encodeURIComponent(pesan);
+
+window.open(link);
+
+}
+
+</script>
+
+</body>
+</html>
